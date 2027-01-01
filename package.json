@@ -1,0 +1,8 @@
+{
+  "name": "mnemonic-tool",
+  "version": "1.0.0",
+  "description": "Mnemonic Tool with Pi Network A2U payments",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^13.1.0"
+  }
+}
