@@ -12,6 +12,11 @@ exports.handler = async (event) => {
       return { statusCode: 400, body: JSON.stringify({ error: "paymentId required" }) };
     }
 
+    // Block IDs that could change the API path
+    if (!/^[A-Za-z0-9_-]+$/.test(String(paymentId))) {
+      return { statusCode: 400, body: JSON.stringify({ error: "invalid paymentId" }) };
+    }
+
     const res = await fetch(`${PI_API_BASE}/payments/${paymentId}/approve`, {
       method: "POST",
       headers: {
