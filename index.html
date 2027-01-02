@@ -78,6 +78,10 @@ button:active{transform:translateY(1px)}
 .description-photos{display:grid;grid-template-columns:1fr;gap:12px;margin:10px 0 4px}
 .description-photos img{display:block;width:100%;max-width:100%;height:auto;border-radius:12px;border:1px solid #dce3ee;background:#fff}
 @media(min-width:640px){.description-photos{grid-template-columns:1fr 1fr;align-items:start}}
+
+.legal-links{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.legal-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid #cbd5e1;border-radius:10px;padding:11px 16px;background:#e8eef7;color:#18345f;font-weight:700;font-size:14px;text-decoration:none}
+.legal-btn:active{transform:translateY(1px)}
 </style>
 </head>
 <body>
@@ -90,9 +94,6 @@ button:active{transform:translateY(1px)}
   </div>
 </div>
 
-
-  
-
 <div class="refresh-bar">
   <button class="refresh-btn" id="pageRefreshBtn" type="button" onclick="window.location.reload()">↻ Refresh page</button>
 </div>
@@ -100,6 +101,9 @@ button:active{transform:translateY(1px)}
 <header class="panel">
   <h1 class="app-title">Mnemonic tool</h1>
 
+<p role="alert" style="margin:10px 0;padding:12px;border:2px solid #b91c1c;border-radius:10px;background:#fef2f2;color:#b91c1c;font-weight:800;font-size:16px">
+Never enter your own Pi wallet passphrase.
+</p>
   <div class="disclaimer" role="note">
     <strong class="disclaimer-heading">Disclaimer</strong>
     This app is intended for practice to help you understand the concepts of SHA-256 and Bip39-Mnemonic. You must never enter your actual entropy or mnemonic while connected to the internet.
@@ -151,7 +155,7 @@ button:active{transform:translateY(1px)}
     <label class="option"><input type="radio" name="outputMode" value="upper"> Hex (Upper case)</label>
   </div>
 
-  <div class="row" style="margin-top:18px">
+  <div class="row" style="margin-top:18px;flex-direction:column;align-items:flex-start">
     <span class="title" style="margin:0">3. SHA-256 hash result</span>
     <button class="primary" id="hashBtn" type="button">SHA-256 Hash</button>
   </div>
@@ -202,6 +206,9 @@ button:active{transform:translateY(1px)}
 
 <section class="card">
 <h2>4. 24 words → 64-digit hexadecimal</h2>
+<p role="alert" style="margin:10px 0;padding:12px;border:2px solid #b91c1c;border-radius:10px;background:#fef2f2;color:#b91c1c;font-weight:800;font-size:16px">
+Never enter your own Pi wallet passphrase.
+</p>
 <label for="mnIn">24 BIP39 English words (separated by spaces or line breaks)</label>
 <textarea id="mnIn" spellcheck="false" placeholder="Enter 24 words."></textarea>
 <button id="toHex" type="button">Restore hexadecimal and verify checksum</button>
@@ -219,28 +226,13 @@ button:active{transform:translateY(1px)}
 </ul>
 </section>
 
-<section class="card" id="privacy-policy">
-<h2>Privacy Policy for Mnemonic tool</h2>
-<p class="note">Last updated: December 27, 2026</p>
-<p class="note">Mnemonic tool is a practice app for learning about SHA-256 and BIP39 mnemonics. This policy describes how the app handles information.</p>
-<h3>Information the app processes</h3>
-<p class="note">You can type text, hexadecimal data, or BIP39 words into the page. The app uses that input only to calculate a SHA-256 hash or to convert between hexadecimal entropy and a BIP39 mnemonic. Those calculations happen in your browser.</p>
-<h3>Information the app does not collect</h3>
-<p class="note">Mnemonic tool does not ask you to create an account. It does not ask for your name, email address, phone number, or payment details. It does not use analytics, advertising, or tracking cookies. It does not save your input to local storage, and it does not send your input to the developer or to an external server.</p>
-<h3>Clipboard</h3>
-<p class="note">If you use a copy button, the result is placed on your device's clipboard so you can paste it elsewhere. The app does not read your clipboard.</p>
-<h3>Where the app runs</h3>
-<p class="note">When Mnemonic tool is installed through SoloHost, it runs on your own computer and is opened locally. The page itself is a static file. Refreshing the page clears the values you typed.</p>
-<h3>Practice use</h3>
-<p class="note">This app is intended for practice to help you understand the concepts of SHA-256 and Bip39-Mnemonic. You must never enter your actual entropy or mnemonic while connected to the internet. Do not paste real wallet secrets into the app.</p>
-<h3>Children</h3>
-<p class="note">The app is an educational practice tool. It does not knowingly collect personal information from anyone, including children.</p>
-<h3>Changes</h3>
-<p class="note">If this policy changes, the updated version will be provided with the app, and the date above will be revised.</p>
-<h3>Contact</h3>
-<p class="note">For questions about this privacy policy, contact the developer on Pi at @sanfri.</p>
-</section>
+
 <p class="small">BIP39 specification: bitcoin/bips · bip-0039 · English wordlist</p>
+<nav class="legal-links" aria-label="Legal">
+  <a class="legal-btn" href="terms.html">Terms of Service</a>
+  <a class="legal-btn" href="privacy.html">Privacy Policy</a>
+</nav>
+
 </section>
 </div>
 <script>
@@ -410,7 +402,7 @@ $('toHex12').onclick=async()=>{try{
   for(const w of list){const ix=words.indexOf(w);if(ix<0)throw Error('Word not in the BIP39 list: '+w);bits+=ix.toString(2).padStart(11,'0');}
   const ent=bits.slice(0,128), given=bits.slice(128), expected=(await sha256(bitsToBytes(ent))).slice(0,4), hex=bitsToHex(ent);
   if(given!==expected){
-    $('hexOut12').innerHTML='<div class="status bad">Checksum mismatch: this is not a valid BIP39 12-word mnemonic.\\nRecovered entropy (for reference): '+hex+'\\nInput checksum: '+given+' / Calculated checksum: '+expected+'</div>';
+    $('hexOut12').innerHTML='<div class="status bad">Checksum mismatch: this is not a valid BIP39 12-word mnemonic.\nRecovered entropy (for reference): '+hex+'\nInput checksum: '+given+' / Calculated checksum: '+expected+'</div>';
     return;
   }
   $('hexOut12').innerHTML='<div class="status ok">Verification succeeded: this is a valid BIP39 12-word mnemonic.</div><label>Recovered 32-digit hexadecimal</label><textarea id="hexResult12" readonly>'+hex+'</textarea><button class="secondary" id="copyHex12">Copy hexadecimal</button>';
@@ -427,7 +419,7 @@ $('toWords').onclick=async()=>{try{
   for(let i=0;i<count;i++)out.push(words[parseInt(all.slice(i*11,(i+1)*11),2)]);
   const target=is12?'mnIn12':'mnIn';
   $(target).value=out.join(' ');
-  $('wordsOut').innerHTML='<div class="status ok">Conversion complete: generated '+count+' words. Used '+(is12?'128-bit entropy and a 4-bit checksum':'256-bit entropy and an 8-bit checksum')+'.</div><div class="grid">'+out.map((w,i)=>'<div class="word"><b>'+(i+1)+'.</b>'+w+'</div>').join('')+'</div>';
+  $('wordsOut').innerHTML='<div class="status ok">Conversion complete: generated '+count+' words. Used '+(is12?'128-bit entropy and a 4-bit checksum':'256-bit entropy and an 8-bit checksum')+'.</div><div class="grid notranslate" translate="no">'+out.map((w,i)=>'<div class="word"><b>'+(i+1)+'.</b>'+w+'</div>').join('')+'</div>';
 }catch(e){$('wordsOut').innerHTML='<div class="status bad">'+e.message+'</div>'}};
 $('toHex').onclick=async()=>{try{requireWords();const input=$('mnIn').value.trim().toLowerCase();const list=input.split(/\s+/).filter(Boolean);if(list.length!==24)throw Error('There are '+list.length+' words. Enter exactly 24.');let bits='';for(const w of list){const ix=words.indexOf(w);if(ix<0)throw Error('Word not in the BIP39 list: '+w);bits+=ix.toString(2).padStart(11,'0')}const ent=bits.slice(0,256),given=bits.slice(256);const expected=(await sha256(bitsToBytes(ent))).slice(0,8);const hex=bitsToHex(ent);if(given!==expected){$('hexOut').innerHTML='<div class="status bad">Checksum mismatch: this is not a valid BIP39 24-word mnemonic.\nRecovered entropy (for reference): '+hex+'\nInput checksum: '+given+' / Calculated checksum: '+expected+'</div>';return}$('hexOut').innerHTML='<div class="status ok">Verification succeeded: this is a valid BIP39 24-word mnemonic.</div><label>Recovered 64-digit hexadecimal</label><textarea readonly>'+hex+'</textarea><button class="secondary" id="copyHex">Copy hexadecimal</button>';$('copyHex').onclick=()=>navigator.clipboard?.writeText(hex);}catch(e){$('hexOut').innerHTML='<div class="status bad">'+e.message+'</div>'}};
 
@@ -435,11 +427,12 @@ $('toHex').onclick=async()=>{try{requireWords();const input=$('mnIn').value.trim
 
 // ===== Pi Network Integration =====
 let piUser = null;
+let piAccessToken = null;
 
 async function initPi() {
   try {
     await Pi.init({ version: "2.0", sandbox: false });
-    console.log("Pi SDK initialized (sandbox)");
+    console.log("Pi SDK initialized");
   } catch (e) {
     console.warn("Pi.init failed:", e);
     const status = document.getElementById("pi-status");
@@ -460,6 +453,7 @@ async function signIn() {
     if (signinBtn) signinBtn.disabled = true;
     const auth = await Pi.authenticate(["username", "payments"], onIncompletePaymentFound);
     piUser = auth.user;
+    piAccessToken = auth.accessToken;
     if (status) status.textContent = "Signed in as @" + (piUser.username || "user");
     if (signinBtn) signinBtn.disabled = true;
     if (payBtn) {
@@ -473,9 +467,20 @@ async function signIn() {
   }
 }
 
-function onIncompletePaymentFound(payment) {
-  console.log("Incomplete payment found:", payment);
-  // In production, call your backend to complete or cancel
+async function onIncompletePaymentFound(payment) {
+  // Finish a payment that reached the blockchain but was not completed
+  const txid = payment.transaction && payment.transaction.txid;
+  if (!txid) return;
+  try {
+    const res = await fetch("/.netlify/functions/complete", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ paymentId: payment.identifier, txid }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+  } catch (err) {
+    console.error("Incomplete payment not completed:", err);
+  }
 }
 
 async function createPayment() {
@@ -493,13 +498,33 @@ async function createPayment() {
         metadata: { tool: "mnemonic-tool", version: "1.0" }
       },
       {
-        onReadyForServerApproval: (paymentId) => {
-          if (status) status.textContent = "Ready for server approval: " + paymentId;
-          // TODO: call your backend /approve endpoint
+        onReadyForServerApproval: async (paymentId) => {
+          if (status) status.textContent = "Approving payment...";
+          try {
+            const res = await fetch("/.netlify/functions/approve", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId }),
+            });
+            if (!res.ok) throw new Error(await res.text());
+            if (status) status.textContent = "Approved. Please confirm in wallet.";
+          } catch (err) {
+            if (status) status.textContent = "Approve failed: " + err.message;
+          }
         },
-        onReadyForServerCompletion: (paymentId, txid) => {
-          if (status) status.textContent = "Ready for completion. txid: " + txid;
-          // TODO: call your backend /complete endpoint
+        onReadyForServerCompletion: async (paymentId, txid) => {
+          if (status) status.textContent = "Completing payment...";
+          try {
+            const res = await fetch("/.netlify/functions/complete", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ paymentId, txid }),
+            });
+            if (!res.ok) throw new Error(await res.text());
+            if (status) status.textContent = "Payment completed! Thank you.";
+          } catch (err) {
+            if (status) status.textContent = "Complete failed: " + err.message;
+          }
         },
         onCancel: () => {
           if (status) status.textContent = "Payment cancelled.";
@@ -516,6 +541,7 @@ async function createPayment() {
   }
 }
 
+
 document.addEventListener("DOMContentLoaded", () => {
   initPi();
   const signinBtn = document.getElementById("signinBtn");
@@ -524,6 +550,77 @@ document.addEventListener("DOMContentLoaded", () => {
   if (payBtn) payBtn.addEventListener("click", createPayment);
 });
 
+</script>
+<script>
+(()=>{
+const L=['en','vi','ko','zh','es','ja'],N=['English','Tiếng Việt','한국어','中文','Español','日本語'];
+const D={};`Not signed in|Chưa đăng nhập|로그인하지 않음|未登录|Sin sesión|未ログイン
+Sign in with Pi|Đăng nhập bằng Pi|Pi로 로그인|使用 Pi 登录|Entrar con Pi|Piでサインイン
+Support with Pi (1π)|Ủng hộ bằng Pi (1π)|Pi로 후원 (1π)|用 Pi 支持 (1π)|Apoyar con Pi (1π)|Piで支援（1π）
+Never enter your own Pi wallet passphrase.|Tuyệt đối không nhập cụm mật khẩu ví Pi của bạn.|본인의 Pi지갑 비밀구절을 절대 입력하지 마세요|切勿输入您本人的 Pi 钱包密语。|Nunca introduzcas la frase secreta de tu billetera Pi.|ご自身のPiウォレットのパスフレーズは絶対に入力しないでください。
+↻ Refresh page|↻ Tải lại trang|↻ 새로고침|↻ 刷新页面|↻ Recargar|↻ ページを更新
+Disclaimer|Tuyên bố miễn trừ|면책 안내|免责声明|Aviso legal|免責事項
+This app is intended for practice to help you understand the concepts of SHA-256 and Bip39-Mnemonic. You must never enter your actual entropy or mnemonic while connected to the internet.|Ứng dụng này dùng để thực hành, giúp bạn hiểu SHA-256 và cụm từ ghi nhớ BIP39. Tuyệt đối không nhập entropy hoặc cụm từ ghi nhớ thật khi đang kết nối internet.|이 앱은 SHA-256과 BIP39 니모닉 개념을 익히기 위한 연습용입니다. 인터넷에 연결된 상태에서는 실제 엔트로피나 니모닉을 절대 입력하지 마세요.|本应用仅用于练习，帮助理解 SHA-256 和 BIP39 助记词。联网状态下切勿输入真实的熵或助记词。|Esta app es para practicar y entender SHA-256 y los mnemónicos BIP39. Nunca introduzcas tu entropía o mnemónico reales con conexión a internet.|このアプリは、SHA-256とBip39-Mnemonicの概念を理解するための練習用です。インターネット接続中は、実際のエントロピーやニーモニックを絶対に入力しないでください。
+Description|Mô tả|설명|说明|Descripción|説明
+Entropy for BIP39|Entropy cho BIP39|BIP39용 엔트로피|BIP39 熵|Entropía para BIP39|BIP39用エントロピー
+SHA-256 Offline Tool|Công cụ SHA-256 ngoại tuyến|SHA-256 오프라인 도구|SHA-256 离线工具|Herramienta SHA-256 sin conexión|SHA-256オフラインツール
+Security notice|Cảnh báo bảo mật|보안 주의|安全提示|Aviso de seguridad|セキュリティに関する注意
+This page does not send your input to an external server. When handling sensitive Entropy(hex, binary, mnemonic), seeds and private keys, switch the browser to offline mode and run the file on a trusted device. After handling, remember to reset or format or destroy the device completely.|Trang này không gửi dữ liệu bạn nhập đến máy chủ bên ngoài. Khi xử lý entropy (hex, nhị phân, cụm từ ghi nhớ), seed và khóa riêng tư, hãy chuyển trình duyệt sang chế độ ngoại tuyến và chạy tệp trên thiết bị đáng tin cậy. Sau đó, hãy đặt lại, định dạng hoặc tiêu hủy hoàn toàn thiết bị.|이 페이지는 입력값을 외부 서버로 보내지 않습니다. 민감한 엔트로피(16진수, 2진수, 니모닉), 시드, 개인키를 다룰 때는 브라우저를 오프라인으로 전환하고 신뢰할 수 있는 기기에서 파일을 실행하세요. 사용 후에는 기기를 초기화, 포맷 또는 완전히 폐기하세요.|本页面不会将您的输入发送到外部服务器。处理敏感的熵（十六进制、二进制、助记词）、种子和私钥时，请将浏览器切换为离线模式，并在可信设备上运行本文件。处理后请重置、格式化或彻底销毁该设备。|Esta página no envía tus datos a servidores externos. Al manejar entropía (hex, binario, mnemónico), semillas y claves privadas, pon el navegador sin conexión y usa un dispositivo de confianza. Después, restablece, formatea o destruye el dispositivo.|このページは入力内容を外部サーバーに送信しません。重要なエントロピー（hex、2進数、ニーモニック）、シード、秘密鍵を扱う場合は、ブラウザをオフラインモードにし、信頼できる端末でファイルを実行してください。作業後は、端末を必ずリセット、初期化、または完全に破壊してください。
+1. Input option|1. Kiểu đầu vào|1. 입력 방식|1. 输入选项|1. Tipo de entrada|1. 入力形式
+Input|Đầu vào|입력|输入|Entrada|入力
+2. Output option|2. Kiểu đầu ra|2. 출력 방식|2. 输出选项|2. Tipo de salida|2. 出力形式
+Hex (Lower case)|Hex (chữ thường)|16진수 (소문자)|十六进制（小写）|Hex (minúsculas)|16進数（小文字）
+Hex (Upper case)|Hex (chữ hoa)|16진수 (대문자)|十六进制（大写）|Hex (mayúsculas)|16進数（大文字）
+3. SHA-256 hash result|3. Kết quả băm SHA-256|3. SHA-256 해시 결과|3. SHA-256 哈希结果|3. Resultado SHA-256|3. SHA-256ハッシュ結果
+SHA-256 Hash|Băm SHA-256|SHA-256 해시|计算 SHA-256|Calcular SHA-256|SHA-256ハッシュ
+Copy result|Sao chép kết quả|결과 복사|复制结果|Copiar resultado|結果をコピー
+Ready|Sẵn sàng|준비됨|就绪|Listo|準備完了
+Result copied.|Đã sao chép.|복사했습니다.|已复制。|Copiado.|結果をコピーしました。
+Enter text or hexadecimal data to hash.|Nhập văn bản hoặc dữ liệu hex cần băm.|해시할 텍스트나 16진수를 입력하세요.|输入要哈希的文本或十六进制数据。|Introduce texto o datos hex.|ハッシュ化するテキストまたは16進数データを入力してください。
+Error: Enter an input value first.|Lỗi: Hãy nhập dữ liệu trước.|오류: 먼저 값을 입력하세요.|错误：请先输入内容。|Error: introduce un valor.|エラー：先に値を入力してください。
+BIP39 Offline Hex ↔ Mnemonic Converter|Chuyển đổi Hex ↔ Mnemonic BIP39|BIP39 16진수 ↔ 니모닉 변환기|BIP39 十六进制 ↔ 助记词转换器|Conversor BIP39 Hex ↔ Mnemónico|BIP39オフライン Hex ↔ ニーモニック変換
+1. BIP39 English word list|1. Danh sách từ tiếng Anh BIP39|1. BIP39 영어 단어 목록|1. BIP39 英文词表|1. Lista BIP39 en inglés|1. BIP39英単語リスト
+2. Hex → BIP39 mnemonic|2. Hex → Mnemonic BIP39|2. 16진수 → BIP39 니모닉|2. 十六进制 → BIP39 助记词|2. Hex → mnemónico BIP39|2. Hex → BIP39ニーモニック
+Convert to 12 or 24 words|Chuyển thành 12 hoặc 24 từ|12 또는 24단어로 변환|转换为 12 或 24 个单词|Convertir a 12 o 24 palabras|12語または24語に変換
+3. 12 words → 32-digit hexadecimal|3. 12 từ → 32 ký tự hex|3. 12단어 → 32자리 16진수|3. 12 个单词 → 32 位十六进制|3. 12 palabras → 32 dígitos hex|3. 12語 → 32桁の16進数
+4. 24 words → 64-digit hexadecimal|4. 24 từ → 64 ký tự hex|4. 24단어 → 64자리 16진수|4. 24 个单词 → 64 位十六进制|4. 24 palabras → 64 dígitos hex|4. 24語 → 64桁の16進数
+Restore hexadecimal and verify checksum|Khôi phục hex và kiểm tra checksum|16진수 복원 및 체크섬 확인|还原十六进制并校验|Restaurar hex y verificar checksum|16進数を復元してチェックサムを検証
+Enter 32 or 64 hex digits.|Nhập 32 hoặc 64 ký tự hex.|16진수 32자리 또는 64자리를 입력하세요.|输入 32 或 64 位十六进制。|Introduce 32 o 64 dígitos hex.|32桁または64桁の16進数を入力してください。
+Enter 12 words.|Nhập 12 từ.|12단어를 입력하세요.|输入 12 个单词。|Introduce 12 palabras.|12語を入力してください。
+Enter 24 words.|Nhập 24 từ.|24단어를 입력하세요.|输入 24 个单词。|Introduce 24 palabras.|24語を入力してください。
+Enter exactly 32 or 64 hexadecimal digits.|Hãy nhập đúng 32 hoặc 64 ký tự hex.|16진수를 정확히 32자리 또는 64자리 입력하세요.|请输入正好 32 或 64 位十六进制。|Introduce exactamente 32 o 64 dígitos hex.|16進数を正確に32桁または64桁で入力してください。
+Verification succeeded: this is a valid BIP39 12-word mnemonic.|Hợp lệ: cụm 12 từ BIP39 đúng.|확인 성공: 유효한 BIP39 12단어 니모닉입니다.|校验成功：有效的 12 词 BIP39 助记词。|Verificado: mnemónico BIP39 de 12 palabras válido.|検証成功：有効なBIP39の12語ニーモニックです。
+Verification succeeded: this is a valid BIP39 24-word mnemonic.|Hợp lệ: cụm 24 từ BIP39 đúng.|확인 성공: 유효한 BIP39 24단어 니모닉입니다.|校验成功：有效的 24 词 BIP39 助记词。|Verificado: mnemónico BIP39 de 24 palabras válido.|検証成功：有効なBIP39の24語ニーモニックです。
+Checksum mismatch: this is not a valid BIP39 12-word mnemonic.|Sai checksum: cụm 12 từ không hợp lệ.|체크섬 불일치: 유효한 12단어 니모닉이 아닙니다.|校验和不符：不是有效的 12 词助记词。|Checksum incorrecto: 12 palabras no válidas.|チェックサム不一致：有効なBIP39の12語ニーモニックではありません。
+Checksum mismatch: this is not a valid BIP39 24-word mnemonic.|Sai checksum: cụm 24 từ không hợp lệ.|체크섬 불일치: 유효한 24단어 니모닉이 아닙니다.|校验和不符：不是有效的 24 词助记词。|Checksum incorrecto: 24 palabras no válidas.|チェックサム不一致：有効なBIP39の24語ニーモニックではありません。
+Copy hexadecimal|Sao chép hex|16진수 복사|复制十六进制|Copiar hex|16進数をコピー`.split('\n').forEach(r=>{const a=r.split('|');D[a[0]]=a});
+let cur=0;
+try{cur=L.indexOf(localStorage.getItem('lang'))}catch(e){cur=-1}
+if(cur<0)cur=Math.max(0,L.indexOf((navigator.language||'en').slice(0,2)));
+const tr=s=>s.split('\n').map(l=>{const k=l.trim().replace(/\s+/g,' ');return D[k]?l.replace(l.trim(),()=>D[k][cur]):l}).join('\n');
+function text(n){
+  if(n.parentElement.closest('script,style,textarea,.word,#langSel'))return;
+  if(n.nodeValue!==n._out)n._en=n.nodeValue;
+  const v=tr(n._en);n._out=v;if(n.nodeValue!==v)n.nodeValue=v;
+}
+function walk(root){
+  if(root.nodeType===3)return text(root);
+  if(root.nodeType!==1)return;
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())text(n);
+  root.querySelectorAll('[placeholder]').forEach(e=>{e._ph=e._ph||e.placeholder;e.placeholder=tr(e._ph)});
+}
+const sel=document.createElement('select');sel.id='langSel';sel.setAttribute('aria-label','Language');
+sel.style.cssText='padding:8px 10px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;font-size:14px';
+N.forEach((n,i)=>sel.add(new Option(n,i)));sel.value=cur;
+const page=document.querySelector('.page');
+const bar=document.createElement('div'),lab=document.createElement('label');lab.htmlFor='langSel';
+bar.style.cssText='display:flex;justify-content:flex-end;align-items:center;gap:8px;margin:0 0 12px';
+bar.append(lab,sel);page.prepend(bar);
+function apply(){document.documentElement.lang=L[cur];lab.textContent=['Language:','Ngôn ngữ:','언어:','语言：','Idioma:','言語：'][cur];walk(page)}
+sel.onchange=()=>{cur=+sel.value;try{localStorage.setItem('lang',L[cur])}catch(e){}apply()};
+apply();
+new MutationObserver(m=>m.forEach(x=>x.type==='characterData'?text(x.target):x.addedNodes.forEach(walk))).observe(page,{subtree:true,childList:true,characterData:true});
+})();
 </script>
 </body>
 </html>
